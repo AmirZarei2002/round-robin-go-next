@@ -1,0 +1,65 @@
+{
+	"common": {
+		"welcome": "خوش آمدید",
+		"language": "زبان",
+		"loading": "در حال بارگذاری...",
+		"error": "خطا",
+		"success": "موفق"
+	},
+	"theme": {
+		"light": "روشن",
+		"dark": "تاریک",
+		"system": "سیستم",
+		"toggle": "تغییر تم"
+	},
+	"settings": {
+		"title": "تنظیمات",
+		"theme": "تم",
+		"language": "زبان",
+		"close": "بستن تنظیمات"
+	},
+	"roundRobin": {
+		"title": "زمان‌بند راند رابین",
+		"description": "زمان کوانتوم و جزئیات فرآیندها را وارد کنید",
+		"quantum": "زمان کوانتوم",
+		"quantumPlaceholder": "زمان کوانتوم را وارد کنید (ms)",
+		"processName": "نام فرآیند",
+		"processNamePlaceholder": "مثلاً P1",
+		"arrivalTime": "زمان ورود",
+		"arrivalTimePlaceholder": "0",
+		"burstTime": "زمان اجرا",
+		"burstTimePlaceholder": "مثلاً 5",
+		"addProcess": "افزودن فرآیند",
+		"removeProcess": "حذف",
+		"calculate": "محاسبه",
+		"reset": "بازنشانی",
+		"resetSuccess": "فرم با موفقیت بازنشانی شد",
+		"results": "نتایج",
+		"ganttChart": "نمودار گانت",
+		"processDetails": "جزئیات فرآیندها",
+		"finishTime": "زمان پایان",
+		"waitingTime": "زمان انتظار",
+		"turnaroundTime": "زمان برگشت",
+		"avgWaitingTime": "میانگین زمان انتظار",
+		"avgTurnaroundTime": "میانگین زمان برگشت",
+		"success": "محاسبه با موفقیت انجام شد",
+		"error": "خطا در محاسبه زمان‌بندی",
+		"validateWithAI": "اعتبارسنجی با هوش مصنوعی",
+		"validating": "در حال اعتبارسنجی...",
+		"aiValidationResult": "نتیجه اعتبارسنجی هوش مصنوعی",
+		"validationCorrect": "نتیجه زمان‌بندی صحیح است!",
+		"validationIncorrect": "مشکلاتی در نتیجه زمان‌بندی یافت شد",
+		"validationError": "خطا در اعتبارسنجی با هوش مصنوعی",
+		"statusCorrect": "صحیح",
+		"statusIncorrect": "نادرست",
+		"explanation": "توضیحات",
+		"suggestions": "پیشنهادات",
+		"validation": {
+			"nameRequired": "نام فرآیند الزامی است",
+			"arrivalMin": "زمان ورود باید 0 یا بیشتر باشد",
+			"burstMin": "زمان اجرا باید حداقل 1 باشد",
+			"quantumMin": "کوانتوم باید حداقل 1 باشد",
+			"processesMin": "حداقل یک فرآیند الزامی است"
+		}
+	}
+}

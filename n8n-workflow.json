@@ -1,0 +1,97 @@
+{
+  "name": "Round Robin AI Validation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "round-robin-validate",
+        "responseMode": "responseNode"
+      },
+      "id": "webhook-node",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 300],
+      "webhookId": "round-robin-validate"
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.item.json.body;\n\nif (!payload || typeof payload !== 'object') {\n  throw new Error('Invalid payload: expected JSON');\n}\n\nif (!payload.result || typeof payload.result !== 'object') {\n  throw new Error('Missing or invalid result object');\n}\n\nif (!payload.quantum || typeof payload.quantum !== 'number') {\n  throw new Error('Missing or invalid quantum value');\n}\n\nif (!payload.processes || !Array.isArray(payload.processes)) {\n  throw new Error('Missing or invalid processes array');\n}\n\nconst result = payload.result;\nconst quantum = payload.quantum;\nconst processes = payload.processes;\n\nconst promptText = `You are validating Round Robin CPU scheduling results. Be PRECISE with calculations.\n\nINPUT:\n- Time Quantum: ${quantum}\n- Processes: ${JSON.stringify(processes)}\n\nRESULT TO VALIDATE:\n${JSON.stringify(result, null, 2)}\n\nSTEP-BY-STEP VALIDATION (do this mentally):\n1. Simulate Round Robin: Each process runs for min(remaining_burst, quantum) time units, then goes to back of queue if not finished. Only processes that have arrived (arrival <= current_time) can be in queue.\n2. For each process calculate: finish_time (when it completes), turnaround = finish_time - arrival, waiting = turnaround - burst\n3. Averages: sum all waiting times / number of processes, sum all turnaround times / number of processes\n\nIMPORTANT NOTES:\n- Gantt chart shows which process runs in each time slice (each entry = quantum time units, or less if process finishes early)\n- A process that arrives exactly when another finishes can start immediately (waiting_time can be 0)\n- Compare YOUR calculated values with the provided result\n\nReturn ONLY valid JSON:\n{\"status\": \"correct\" or \"incorrect\", \"explanation\": \"your step-by-step analysis showing calculations\", \"suggestions\": [\"only if incorrect\"]}`;\n\nreturn {\n  json: {\n    chatInput: promptText,\n    result: result\n  }\n};"
+      },
+      "id": "build-prompt",
+      "name": "Build Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {},
+      "id": "basic-llm-chain",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.1,
+          "maxTokens": 1500
+        }
+      },
+      "id": "groq-chat-model",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [640, 460],
+      "credentials": {
+        "groqApi": {
+          "id": "groq-credentials",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let raw = '' + ($input.item.json.response || $input.item.json.output || $input.item.json.text || '');\n\nlet cleaned = raw.trim();\nif (cleaned.startsWith('```')) {\n  cleaned = cleaned.replace(/```json\\n?/, '').replace(/```\\s*$/, '').trim();\n}\n\ntry {\n  const parsed = JSON.parse(cleaned);\n  \n  if (!parsed.status || !parsed.explanation) {\n    throw new Error('Missing required fields: status or explanation');\n  }\n  \n  return [{\n    json: {\n      status: parsed.status,\n      explanation: parsed.explanation,\n      suggestions: parsed.suggestions || []\n    }\n  }];\n  \n} catch (e) {\n  return [{\n    json: {\n      status: 'incorrect',\n      explanation: 'Failed to parse AI validation response: ' + e.message,\n      suggestions: ['Please try again or check the input format'],\n      raw: cleaned.substring(0, 500)\n    }\n  }];\n}"
+      },
+      "id": "parse-format-output",
+      "name": "Parse & Format Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [860, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "http-response",
+      "name": "HTTP Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1080, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Build Prompt", "type": "main", "index": 0 }]]
+    },
+    "Build Prompt": {
+      "main": [[{ "node": "Basic LLM Chain", "type": "main", "index": 0 }]]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [[{ "node": "Basic LLM Chain", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Basic LLM Chain": {
+      "main": [[{ "node": "Parse & Format Output", "type": "main", "index": 0 }]]
+    },
+    "Parse & Format Output": {
+      "main": [[{ "node": "HTTP Response", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "versionId": "1"
+}

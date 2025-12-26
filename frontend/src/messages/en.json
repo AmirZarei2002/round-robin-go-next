@@ -1,0 +1,65 @@
+{
+	"common": {
+		"welcome": "Welcome",
+		"language": "Language",
+		"loading": "Loading...",
+		"error": "Error",
+		"success": "Success"
+	},
+	"theme": {
+		"light": "Light",
+		"dark": "Dark",
+		"system": "System",
+		"toggle": "Toggle theme"
+	},
+	"settings": {
+		"title": "Settings",
+		"theme": "Theme",
+		"language": "Language",
+		"close": "Close settings"
+	},
+	"roundRobin": {
+		"title": "Round Robin Scheduler",
+		"description": "Enter quantum time and process details to calculate scheduling",
+		"quantum": "Time Quantum",
+		"quantumPlaceholder": "Enter time quantum in ms",
+		"processName": "Process Name",
+		"processNamePlaceholder": "e.g., P1",
+		"arrivalTime": "Arrival Time",
+		"arrivalTimePlaceholder": "0",
+		"burstTime": "Burst Time",
+		"burstTimePlaceholder": "e.g., 5",
+		"addProcess": "Add Process",
+		"removeProcess": "Remove",
+		"calculate": "Calculate",
+		"reset": "Reset",
+		"resetSuccess": "Form reset successfully",
+		"results": "Results",
+		"ganttChart": "Gantt Chart",
+		"processDetails": "Process Details",
+		"finishTime": "Finish Time",
+		"waitingTime": "Waiting Time",
+		"turnaroundTime": "Turnaround Time",
+		"avgWaitingTime": "Average Waiting Time",
+		"avgTurnaroundTime": "Average Turnaround Time",
+		"success": "Calculation completed successfully",
+		"error": "Failed to calculate scheduling",
+		"validateWithAI": "Validate with AI",
+		"validating": "Validating...",
+		"aiValidationResult": "AI Validation Result",
+		"validationCorrect": "The scheduling result is correct!",
+		"validationIncorrect": "Issues found in the scheduling result",
+		"validationError": "Failed to validate with AI",
+		"statusCorrect": "Correct",
+		"statusIncorrect": "Incorrect",
+		"explanation": "Explanation",
+		"suggestions": "Suggestions",
+		"validation": {
+			"nameRequired": "Process name is required",
+			"arrivalMin": "Arrival time must be 0 or greater",
+			"burstMin": "Burst time must be at least 1",
+			"quantumMin": "Quantum must be at least 1",
+			"processesMin": "At least one process is required"
+		}
+	}
+}
